@@ -7,16 +7,20 @@
 --- crate's op/handl bindings. This .hnl file declares the library's
 --- capability surface for the plugin system.
 ---
---- ## Capability declarations (ADR-0077 Phase 1)
+--- ## Capability surface (P-015 canonical form)
+--- The former `cap "kv.*"` decls are now body-less `export` sig decls —
+--- the contract-only form; the Rust `KeyValueStore` impls stay the
+--- backend. `Value` is the honest top type: the Rust ops own the real
+--- signatures.
 --- kv.get -- retrieve a value by key.
 --- kv.set -- set a key-value pair.
 --- kv.remove -- remove a key.
 --- kv.clear -- clear all entries.
 --- kv.has -- check if a key exists.
 --- kv.size -- return the number of entries.
-cap "kv.get"
-cap "kv.set"
-cap "kv.remove"
-cap "kv.clear"
-cap "kv.has"
-cap "kv.size"
+export get: Value
+export set: Value
+export remove: Value
+export clear: Value
+export has: Value
+export size: Value
